@@ -1,0 +1,20 @@
+[tools]
+go = "1.26"
+protoc = "25.9"
+protoc-gen-go = "1.36.11"
+protoc-gen-go-grpc = "1.6.1"
+golangci-lint = "2.11.4"
+
+[tasks.lint]
+description = "Run golangci-lint"
+run = "golangci-lint run ./..."
+
+[tasks.proto]
+description = "Regenerate Go code from proto files"
+run = """
+protoc \
+  --go_out=. --go_opt=module=simbridge \
+  --go-grpc_out=. --go-grpc_opt=module=simbridge \
+  -I proto \
+  proto/*.proto
+"""
